@@ -1,9 +1,11 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/SpendLedger.Api/SpendLedger.Api.csproj" />
+    <Project Path="src/SpendLedger.AppHost/SpendLedger.AppHost.csproj" />
     <Project Path="src/SpendLedger.Application/SpendLedger.Application.csproj" />
     <Project Path="src/SpendLedger.Domain/SpendLedger.Domain.csproj" />
     <Project Path="src/SpendLedger.Infrastructure/SpendLedger.Infrastructure.csproj" />
+    <Project Path="src/SpendLedger.ServiceDefaults/SpendLedger.ServiceDefaults.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/SpendLedger.Api.Tests/SpendLedger.Api.Tests.csproj" />

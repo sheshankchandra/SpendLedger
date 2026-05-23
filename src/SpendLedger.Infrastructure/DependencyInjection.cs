@@ -13,10 +13,15 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddDbContext<SpendLedgerDbContext>(options =>
-            options.UseNpgsql(
-                configuration.GetConnectionString("DefaultConnection"),
-                npgsqlOptions => npgsqlOptions.MigrationsAssembly(typeof(SpendLedgerDbContext).Assembly.FullName)));
+        // DbContext is registered by Aspire (AddNpgsqlDbContext) in Program.cs.
+        // Only register here as fallback when not using Aspire (e.g., tests).
+        if (!services.Any(sd => sd.ServiceType == typeof(DbContextOptions<SpendLedgerDbContext>)))
+        {
+            services.AddDbContext<SpendLedgerDbContext>(options =>
+                options.UseNpgsql(
+                    configuration.GetConnectionString("DefaultConnection"),
+                    npgsqlOptions => npgsqlOptions.MigrationsAssembly(typeof(SpendLedgerDbContext).Assembly.FullName)));
+        }
 
         services.AddIdentityCore<ApplicationUser>(options =>
             {

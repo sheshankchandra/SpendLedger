@@ -7,9 +7,15 @@ using SpendLedger.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Aspire service defaults (OpenTelemetry, health checks, resilience)
+builder.AddServiceDefaults();
+
 // Add services
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
+
+// Aspire-managed PostgreSQL connection (overrides config-based connection string)
+builder.AddNpgsqlDbContext<SpendLedger.Infrastructure.Persistence.SpendLedgerDbContext>("spendledgerdb");
 
 // JWT Authentication
 var jwtKey = builder.Configuration["Jwt:Key"] ?? throw new InvalidOperationException("JWT Key not configured");
@@ -93,6 +99,7 @@ app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+app.MapDefaultEndpoints();
 
 app.Run();
 
