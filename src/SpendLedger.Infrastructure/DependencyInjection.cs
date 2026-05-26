@@ -23,6 +23,9 @@ public static class DependencyInjection
                     npgsqlOptions => npgsqlOptions.MigrationsAssembly(typeof(SpendLedgerDbContext).Assembly.FullName)));
         }
 
+        // Register DbContext as IApplicationDbContext
+        services.AddScoped<IApplicationDbContext>(sp => sp.GetRequiredService<SpendLedgerDbContext>());
+
         services.AddIdentityCore<ApplicationUser>(options =>
             {
                 options.Password.RequireDigit = true;

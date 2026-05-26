@@ -1,13 +1,14 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using SpendLedger.Application.Interfaces;
 using SpendLedger.Domain.Entities;
 using SpendLedger.Infrastructure.Identity;
 using SpendLedger.Infrastructure.Persistence.Seeders;
 
 namespace SpendLedger.Infrastructure.Persistence;
 
-public sealed class SpendLedgerDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>
+public sealed class SpendLedgerDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>, IApplicationDbContext
 {
     public SpendLedgerDbContext(DbContextOptions<SpendLedgerDbContext> options) : base(options) { }
 
