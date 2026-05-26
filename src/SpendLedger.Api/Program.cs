@@ -1,5 +1,6 @@
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using SpendLedger.Application;
@@ -87,6 +88,14 @@ builder.Services.AddSwaggerGen(options =>
 
 var app = builder.Build();
 
+// Apply pending migrations on startup (dev only)
+if (app.Environment.IsDevelopment())
+{
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<SpendLedger.Infrastructure.Persistence.SpendLedgerDbContext>();
+    await db.Database.MigrateAsync();
+}
+
 // Middleware pipeline
 if (app.Environment.IsDevelopment())
 {
@@ -101,7 +110,7 @@ app.UseAuthorization();
 app.MapControllers();
 app.MapDefaultEndpoints();
 
-app.Run();
+await app.RunAsync();
 
 // Make Program accessible for integration tests
 public partial class Program { }
