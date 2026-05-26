@@ -12,10 +12,11 @@ var api = builder.AddProject<Projects.SpendLedger_Api>("api")
     .WithReference(db)
     .WaitFor(db);
 
-// React frontend (will be added when scaffolded)
-// var web = builder.AddNpmApp("web", "../../src/SpendLedger.Web")
-//     .WithReference(api)
-//     .WithHttpEndpoint(env: "PORT")
-//     .WithExternalHttpEndpoints();
+// React frontend with Vite dev server
+var web = builder.AddNpmApp("web", "../SpendLedger.Web", "dev")
+    .WithReference(api)
+    .WithHttpEndpoint(env: "PORT")
+    .WithExternalHttpEndpoints()
+    .PublishAsDockerFile();
 
 builder.Build().Run();
